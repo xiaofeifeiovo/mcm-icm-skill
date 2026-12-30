@@ -1,0 +1,205 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ============================================================
+% COMAP MCM/ICM Standard Packages (12pt, US Letter, 1in margin)
+% ============================================================
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs,array,multirow,tabularx}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tcolorbox}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{bookmark}
+\usepackage{hyperref}
+
+% ============================================================
+% Contest Metadata (Update before compiling; keep strictly anonymous)
+% ============================================================
+\newcommand{\ProblemChosen}{A}
+\newcommand{\TeamControlNumber}{2700000}
+\newcommand{\ContestYear}{2027}
+\newcommand{\PaperTitle}{[TODO: Paper Title]}
+
+\hypersetup{
+  hidelinks,
+  pdfauthor={Team \TeamControlNumber},
+  pdftitle={MCM/ICM \ContestYear\ Problem \ProblemChosen\ - Team \TeamControlNumber},
+}
+
+% Color accents (restrained, publication-grade)
+\definecolor{mcmred}{HTML}{C62828}
+\definecolor{mcmnavy}{HTML}{1B365D}
+\definecolor{mcmgray}{HTML}{4A4A4A}
+\definecolor{mcmlight}{HTML}{F5F7FA}
+
+% Section & TOC formatting
+\titleformat{\section}{\large\bfseries\color{mcmnavy}}{\thesection}{0.8em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{mcmnavy}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\itshape\bfseries}{\thesubsubsection}{0.6em}{}
+
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries\color{mcmnavy}}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\tocloftpagestyle{fancy}
+
+% Typography & paragraph rhythm
+\setstretch{1.12}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+
+% Running header for Pages 2..LastSolutionPage (<= 25 pages)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{mcmgray}Team \# \TeamControlNumber}
+\fancyhead[R]{\small\color{mcmgray}Page \thepage\ of \pageref{LastSolutionPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ============================================================
+% Page 1: Summary Sheet (Strictly 1 page, NO running header)
+% ============================================================
+\thispagestyle{empty}
+\begin{center}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} c c c @{}}
+    \textbf{Problem Chosen} & \textbf{\ContestYear} & \textbf{Team Control Number} \\
+    \Large\bfseries\color{mcmred}\ProblemChosen & \textbf{MCM/ICM} & \Large\bfseries\color{mcmred}\TeamControlNumber \\
+     & \textbf{Summary Sheet} & \\
+  \end{tabular*}
+  \vspace{4pt}
+  \hrule height 1.2pt
+\end{center}
+
+\vspace{6pt}
+\begin{center}
+  {\Large\bfseries\PaperTitle\par}
+\end{center}
+\vspace{4pt}
+
+\begin{center}
+  {\normalsize\bfseries Summary}
+\end{center}
+
+[TODO: Write a self-contained 1-page Summary after finalizing the body. Open with the core real-world challenge, then summarize each subproblem's model and exact quantitative results, followed by validation and key implications. Do not include equations, figures, or spillover onto Page 2.]
+
+\vspace{6pt}
+\noindent\textbf{Keywords:} [TODO: Keyword 1; Keyword 2; Keyword 3; Keyword 4]
+
+\clearpage
+
+% ============================================================
+% Page 2: Table of Contents (Natural Page 2; confirms Page 1 did not overflow)
+% ============================================================
+\tableofcontents
+\clearpage
+
+% ============================================================
+% Main Solution (Pages 1..25 inclusive of Summary, TOC, Body,
+% Memo/Letter, References, and any non-AI Appendices/Code)
+% ============================================================
+\section{Introduction}
+\subsection{Problem Background}
+[TODO: Ground the problem in its real-world context without fabricating statistics.]
+
+\subsection{Restatement of the Problem}
+[TODO: Concisely restate each task, constraint, and evaluation objective.]
+
+\subsection{Our Work}
+[TODO: Summarize the unified modeling storyline and reference the overall workflow diagram.]
+
+\section{Assumptions and Notations}
+\subsection{Assumptions and Justifications}
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Assumption 1:} [TODO: State assumption.] \\
+        \textit{Justification:} [TODO: Explain why this assumption is reasonable and how sensitivity analysis tests it.]
+\end{itemize}
+
+\subsection{Notations}
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of key notations used throughout this paper.}
+  \label{tab:notations}
+  \begin{tabularx}{\textwidth}{@{}c X c@{}}
+    \toprule
+    \textbf{Symbol} & \textbf{Description} & \textbf{Unit} \\
+    \midrule
+    $x$ & Placeholder decision variable & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Model Development and Results}
+[TODO: Present subproblem models, mathematical formulations, algorithms, quantitative outputs, and high-density 2D figures referenced via \texttt{\textbackslash ref}.]
+
+\section{Sensitivity and Robustness Analysis}
+[TODO: Perturb key parameters/assumptions, re-solve the model, and quantify stability bounds.]
+
+\section{Model Evaluation}
+\subsection{Strengths}
+[TODO: Concrete strengths backed by quantitative validation.]
+
+\subsection{Weaknesses and Future Improvements}
+[TODO: Honest limitations tied to assumptions/data and actionable extensions.]
+
+% ============================================================
+% Optional: Uncomment if the problem requires a Memorandum or Letter
+% (Counts toward the 25-page hard limit)
+% ============================================================
+% \clearpage
+% \section*{Memorandum}
+% \addcontentsline{toc}{section}{Memorandum}
+% \begin{tcolorbox}[colback=mcmlight,colframe=mcmnavy,arc=2pt,boxrule=0.8pt]
+%   \noindent\textbf{To:} Stakeholder / Decision Maker \\
+%   \textbf{From:} Team \# \TeamControlNumber \\
+%   \textbf{Date:} \ContestYear \\
+%   \textbf{Subject:} Actionable Recommendations Based on Quantitative Modeling
+% \end{tcolorbox}
+% [TODO: Write a crisp, jargon-free 1-page Memorandum or Letter.]
+
+% ============================================================
+% References (Counts toward the 25-page hard limit)
+% ============================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+% Mark the exact final page of the <=25-page solution BEFORE the AI Use Report
+\phantomsection\label{LastSolutionPage}
+
+% ============================================================
+% Uncounted Section: Report on Use of AI Tools (COMAP Policy)
+% - Placed AFTER the <=25-page solution; NOT counted in 25 pages.
+% - Uses \pagestyle{empty} so NO "Page 26 of 25" header appears.
+% - Remove this block if no AI tools were used.
+% ============================================================
+\clearpage
+\pagestyle{empty}
+\section*{Report on Use of AI Tools}
+
+% Follow COMAP Use of AI Tools Policy:
+% 1. Cite all AI tools inline in the 25-page report and list them in References.
+% 2. Document each tool below with version/date, purpose, Query/Output (or
+%    translation/code-completion statement), and how your team verified accuracy.
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{[TODO: Tool Name and Model (Version / Date)]} \\
+        \textbf{Purpose:} [TODO: e.g., Language polishing / Code assistance / Brainstorming] \\
+        \textbf{Query:} [TODO: Exact prompt or scope statement] \\
+        \textbf{Output:} [TODO: Summary or output received] \\
+        \textbf{Verification:} [TODO: How our team independently verified accuracy, math, and citations.]
+\end{enumerate}
+
+\end{document}
