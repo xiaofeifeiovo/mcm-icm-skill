@@ -41,11 +41,11 @@ mcm-icm-skill/
 将本仓库放入 Agent 的项目级或全局 Skills 目录（例如 `.agents/skills/math-modeling/`）：
 
 ```bash
-# 方式一：本地复制 / 克隆到目标工作区
-git clone <your-repo-url> .agents/skills/math-modeling
+# 方式一：使用 skills CLI 安装
+npx skills add https://github.com/xiaofeifeiovo/mcm-icm-skill --skill math-modeling
 
-# 方式二：使用 skills CLI（推送到 GitHub 后）
-npx skills add <your-github-repo-url> --skill math-modeling
+# 方式二：克隆到目标工作区
+git clone https://github.com/xiaofeifeiovo/mcm-icm-skill.git .agents/skills/math-modeling
 ```
 
 ## 环境要求
@@ -59,3 +59,13 @@ npx skills add <your-github-repo-url> --skill math-modeling
 ```bash
 python3 tools/latex/scripts/latex_paper.py doctor
 ```
+
+## 来源与致谢（Attribution）
+
+本仓库基于开源项目 **[XiaoMaColtAI/math-modeling-skill](https://github.com/XiaoMaColtAI/math-modeling-skill)**（v1.3.0，commit `82cc66f`）进行精简与二次改造，特此致谢原作者。
+
+相比上游仓库，本分支主要做了以下精简与适配：
+- **仅保留美赛（MCM/ICM）相关内容**：移除国赛（CUMCM）模板与规则、DOCX/Word 工具链、MATLAB 分支、DeepSeek Harness 插件（`dsh-plugin`）及仓库示例杂项；
+- **精简工作流**：移除多轮强制 Subagent 门禁、Checkpoint 压缩包运维、机械 9 图配额与资源哈希绑定流程，聚焦建模分析 → Python 求解与绘图 → LaTeX 论文交付；
+- **强化 COMAP LaTeX 标准**：升级美赛 `12pt` Letter 模板（含匿名 PDF 元数据、目录页眉与独立无页眉 `Report on Use of AI Tools`），并重写零第三方 Python 依赖的 `tools/latex/scripts/latex_paper.py` 自动编译与合规审计脚本。
+- 工具子目录内原有第三方许可证文件（如 `tools/pdf/LICENSE.txt`、`tools/xlsx/LICENSE.txt`）均保持原样保留。
